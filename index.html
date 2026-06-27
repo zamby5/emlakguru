@@ -3,70 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Claude Coach - AI-Powered Real Estate Coaching System">
+  <meta name="description" content="Claude Coach - AI Gayrimenkul Coaching">
   <meta name="theme-color" content="#0d2247">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Claude Coach">
-  
-  <title>Claude Coach - Real Estate AI System</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23b8932a' width='192' height='192'/><text x='50%' y='50%' font-size='100' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>CL</text></svg>">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%23b8932a' width='180' height='180'/><text x='50%' y='50%' font-size='90' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>CL</text></svg>">
-  
+  <title>Claude Coach</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --primary: #0d2247;
-      --gold: #b8932a;
-      --dark: #1e293b;
-      --darker: #0f172a;
-      --slate-700: #334155;
-      --slate-800: #1e293b;
-      --slate-900: #0f172a;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
-      background: linear-gradient(135deg, var(--darker) 0%, #1e293b 50%, #0f172a 100%);
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
       color: #e2e8f0;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-
-    body {
+      height: 100vh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-
-    /* Header */
     .header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       padding: 1rem;
       border-bottom: 1px solid #334155;
       background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(10px);
-      z-index: 40;
-      position: sticky;
-      top: 0;
     }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
+    .logo { display: flex; align-items: center; gap: 0.5rem; }
     .logo-circle {
       width: 2rem;
       height: 2rem;
@@ -79,305 +38,117 @@
       color: white;
       font-size: 0.75rem;
     }
-
-    .header-title {
-      font-weight: bold;
-      font-size: 1.125rem;
-    }
-
+    .title { font-weight: bold; font-size: 1.125rem; }
     .menu-btn {
       background: none;
       border: none;
       color: white;
       cursor: pointer;
       font-size: 1.5rem;
-      padding: 0.25rem;
+      padding: 0;
     }
-
-    /* Dropdown Menu */
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      right: 0;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 0.5rem;
-      margin-top: 0.25rem;
-      min-width: 200px;
-      z-index: 50;
-    }
-
-    .dropdown-menu.active {
-      display: block;
-    }
-
-    .dropdown-menu button {
-      display: block;
-      width: 100%;
-      padding: 0.75rem 1rem;
-      background: none;
-      border: none;
-      text-align: left;
-      color: white;
-      cursor: pointer;
-      font-size: 0.875rem;
-      border-bottom: 1px solid #334155;
-    }
-
-    .dropdown-menu button:last-child {
-      border-bottom: none;
-    }
-
-    .dropdown-menu button:hover {
-      background: #334155;
-    }
-
-    /* Main Content */
     .main {
       flex: 1;
       overflow-y: auto;
+      padding: 1rem;
       padding-bottom: 5rem;
-    }
-
-    .content {
       max-width: 42rem;
       margin: 0 auto;
-      padding: 1.5rem 1rem;
-      display: none;
+      width: 100%;
     }
-
-    .content.active {
-      display: block;
-    }
-
-    /* Hero Banner */
-    .hero-banner {
+    .content { display: none; }
+    .content.active { display: block; }
+    .hero {
+      background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+      border: 1px solid rgba(184, 147, 42, 0.3);
       border-radius: 1rem;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
-      background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
-      border: 1px solid rgba(184, 147, 42, 0.3);
     }
-
-    .hero-banner h2 {
-      font-size: 1.5rem;
-      font-weight: bold;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-banner .gold-text {
-      color: var(--gold);
-      font-size: 1.125rem;
-      font-weight: bold;
-    }
-
-    .progress-label {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 1rem;
-      font-size: 0.875rem;
-      color: #cbd5e1;
-    }
-
+    .hero h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .gold { color: #b8932a; font-size: 1.125rem; font-weight: bold; }
     .progress-bar {
       width: 100%;
       height: 0.5rem;
       background: #334155;
       border-radius: 9999px;
-      margin-top: 0.5rem;
+      margin-top: 1rem;
       overflow: hidden;
     }
-
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #fbbf24 0%, var(--gold) 100%);
+      background: linear-gradient(90deg, #fbbf24 0%, #b8932a 100%);
       border-radius: 9999px;
-      transition: width 0.3s ease;
     }
-
-    /* Modules Grid */
-    .modules-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
-
+    .modules { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
     .module-card {
       padding: 1rem;
-      border-radius: 0.75rem;
       background: #1e293b;
       border: 1px solid #334155;
+      border-radius: 0.75rem;
       cursor: pointer;
       transition: all 0.2s;
-      text-align: left;
-    }
-
-    .module-card:hover {
-      border-color: var(--gold);
-      background: #0f172a;
-    }
-
-    .module-header {
       display: flex;
       gap: 0.75rem;
+      align-items: flex-start;
     }
-
+    .module-card:hover { border-color: #b8932a; background: #0f172a; }
     .module-icon {
       width: 2.5rem;
       height: 2.5rem;
       padding: 0.5rem;
-      border-radius: 0.5rem;
       background: rgba(184, 147, 42, 0.2);
       border: 1px solid rgba(184, 147, 42, 0.3);
+      border-radius: 0.5rem;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.25rem;
     }
-
-    .module-info {
-      flex: 1;
-    }
-
-    .module-title {
-      font-weight: bold;
-      margin-bottom: 0.25rem;
-    }
-
-    .module-meta {
-      font-size: 0.875rem;
-      color: #94a3b8;
-    }
-
-    /* Buttons */
+    .module-info { flex: 1; }
+    .module-title { font-weight: bold; margin-bottom: 0.25rem; }
+    .module-meta { font-size: 0.875rem; color: #94a3b8; }
     .btn {
       padding: 0.75rem 1rem;
       border: none;
       border-radius: 0.5rem;
-      font-size: 1rem;
-      font-weight: 600;
       cursor: pointer;
+      font-weight: 600;
       transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-
-    .btn-primary {
       width: 100%;
-      background: linear-gradient(135deg, var(--gold) 0%, #a78c2a 100%);
-      color: white;
       margin-bottom: 0.5rem;
     }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #c9a84c 0%, var(--gold) 100%);
+    .btn-primary {
+      background: linear-gradient(135deg, #b8932a 0%, #a78c2a 100%);
+      color: white;
     }
-
+    .btn-primary:hover { background: linear-gradient(135deg, #c9a84c 0%, #b8932a 100%); }
     .btn-secondary {
-      width: 100%;
       background: #334155;
       color: white;
     }
-
-    .btn-secondary:hover {
-      background: #475569;
-    }
-
-    .btn-small {
-      padding: 0.5rem 1rem;
-      font-size: 0.875rem;
-    }
-
-    /* Lessons List */
-    .lessons-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.5rem;
-    }
-
-    .lesson-card {
+    .btn-secondary:hover { background: #475569; }
+    .lessons { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+    .lesson {
       padding: 1rem;
-      border-radius: 0.5rem;
       background: #1e293b;
       border: 1px solid #334155;
-      transition: all 0.2s;
-    }
-
-    .lesson-card.completed {
-      background: rgba(34, 197, 94, 0.1);
-      border-color: rgba(34, 197, 94, 0.3);
-    }
-
-    .lesson-header {
+      border-radius: 0.5rem;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 0.5rem;
     }
-
-    .lesson-meta {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      font-size: 0.75rem;
-      color: #94a3b8;
-    }
-
-    .badge {
-      padding: 0.25rem 0.5rem;
-      border-radius: 0.25rem;
-      font-size: 0.625rem;
-      font-weight: 600;
-    }
-
-    .badge-lesson {
-      background: rgba(59, 130, 246, 0.3);
-      color: #93c5fd;
-    }
-
-    .badge-practice {
-      background: rgba(168, 85, 247, 0.3);
-      color: #d8b4fe;
-    }
-
-    .lesson-title {
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-
-    .lesson-duration {
+    .lesson.done { background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.3); }
+    .lesson-info { flex: 1; }
+    .lesson-day { font-size: 0.75rem; color: #94a3b8; }
+    .lesson-title { font-weight: 600; margin: 0.25rem 0; }
+    .lesson-duration { font-size: 0.875rem; color: #94a3b8; }
+    .btn-small {
+      padding: 0.5rem 1rem;
       font-size: 0.875rem;
-      color: #94a3b8;
+      width: auto;
+      margin: 0;
     }
-
-    /* Form Elements */
-    .form-group {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .form-group input,
-    .form-group select {
-      padding: 0.75rem;
-      background: #334155;
-      border: 1px solid #475569;
-      border-radius: 0.5rem;
-      color: white;
-      font-size: 1rem;
-    }
-
-    .form-group input::placeholder,
-    .form-group select {
-      color: #94a3b8;
-    }
-
-    /* Lead Card */
     .lead-card {
       padding: 1rem;
       background: #1e293b;
@@ -385,128 +156,46 @@
       border-radius: 0.5rem;
       margin-bottom: 0.5rem;
     }
-
-    .lead-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.5rem;
-    }
-
-    .lead-name {
-      font-weight: bold;
-    }
-
-    .lead-phone {
-      font-size: 0.875rem;
-      color: #94a3b8;
-    }
-
-    .status-badge {
-      padding: 0.25rem 0.75rem;
-      border-radius: 0.25rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .status-new {
-      background: rgba(59, 130, 246, 0.3);
-      color: #93c5fd;
-    }
-
-    .status-qualified {
-      background: rgba(234, 179, 8, 0.3);
-      color: #fef08a;
-    }
-
-    .status-closed {
-      background: rgba(34, 197, 94, 0.3);
-      color: #86efac;
-    }
-
-    /* Chat */
-    .chat-container {
-      display: flex;
-      flex-direction: column;
-      height: calc(100vh - 300px);
-    }
-
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      margin-bottom: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .message {
-      display: flex;
-      margin-bottom: 0.5rem;
-    }
-
-    .message.user {
-      justify-content: flex-end;
-    }
-
-    .message-bubble {
-      padding: 0.75rem 1rem;
-      border-radius: 0.5rem;
-      max-width: 80%;
-      word-wrap: break-word;
-    }
-
-    .message.user .message-bubble {
-      background: var(--gold);
-      color: white;
-    }
-
-    .message.assistant .message-bubble {
-      background: #334155;
-      color: #e2e8f0;
-      border: 1px solid #475569;
-    }
-
-    .chat-input-group {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .chat-input-group input {
-      flex: 1;
+    .lead-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .lead-name { font-weight: bold; }
+    .lead-phone { font-size: 0.875rem; color: #94a3b8; }
+    .form-input {
+      width: 100%;
       padding: 0.75rem;
       background: #334155;
       border: 1px solid #475569;
       border-radius: 0.5rem;
       color: white;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
     }
-
-    .chat-input-group input::placeholder {
-      color: #94a3b8;
-    }
-
-    .chat-input-group button {
+    .form-input::placeholder { color: #94a3b8; }
+    .empty { background: #1e293b; padding: 2rem; text-align: center; border-radius: 0.75rem; color: #94a3b8; border: 1px solid #334155; }
+    .chat-box { display: flex; flex-direction: column; height: calc(100vh - 300px); }
+    .messages { flex: 1; overflow-y: auto; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .msg { display: flex; margin-bottom: 0.5rem; }
+    .msg.user { justify-content: flex-end; }
+    .bubble {
       padding: 0.75rem 1rem;
-      background: var(--gold);
-      border: none;
       border-radius: 0.5rem;
-      color: white;
-      cursor: pointer;
-      font-weight: 600;
+      max-width: 80%;
+      word-wrap: break-word;
     }
-
-    /* Bottom Navigation */
+    .msg.user .bubble { background: #b8932a; color: white; }
+    .msg.assistant .bubble { background: #334155; color: #e2e8f0; border: 1px solid #475569; }
+    .input-group { display: flex; gap: 0.5rem; }
+    .input-group input { flex: 1; padding: 0.75rem; background: #334155; border: 1px solid #475569; border-radius: 0.5rem; color: white; }
+    .input-group button { padding: 0.75rem 1rem; background: #b8932a; border: none; border-radius: 0.5rem; color: white; cursor: pointer; font-weight: 600; }
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       display: flex;
-      background: var(--darker);
+      background: #0f172a;
       border-top: 1px solid #334155;
       z-index: 30;
     }
-
     .nav-btn {
       flex: 1;
       padding: 0.75rem;
@@ -516,135 +205,26 @@
       cursor: pointer;
       font-size: 1.25rem;
       border-top: 2px solid transparent;
-      transition: all 0.2s;
     }
-
-    .nav-btn.active {
-      color: var(--gold);
-      border-top-color: var(--gold);
-    }
-
-    /* Back Button */
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      color: var(--gold);
-      background: none;
-      border: none;
-      cursor: pointer;
-      margin-bottom: 1rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-    }
-
-    .back-btn:hover {
-      color: #c9a84c;
-    }
-
-    /* Responsive */
-    @media (max-height: 600px) {
-      .main {
-        padding-bottom: 4rem;
-      }
-    }
-
-    /* Empty State */
-    .empty-state {
-      background: #1e293b;
-      border-radius: 0.75rem;
-      padding: 2rem;
-      text-align: center;
-      border: 1px solid #334155;
-      color: #94a3b8;
-    }
-
-    /* Loading */
-    .loading {
-      color: #94a3b8;
-      font-size: 0.875rem;
-      font-style: italic;
-    }
+    .nav-btn.active { color: #b8932a; border-top-color: #b8932a; }
+    .back-btn { color: #b8932a; background: none; border: none; cursor: pointer; margin-bottom: 1rem; font-size: 0.875rem; font-weight: 500; }
+    .back-btn:hover { color: #c9a84c; }
   </style>
 </head>
 <body>
   <header class="header">
-    <div class="header-left">
+    <div class="logo">
       <div class="logo-circle">CL</div>
-      <div class="header-title">Claude Koç</div>
+      <div class="title">Claude Koç</div>
     </div>
-    <div style="position: relative;">
-      <button class="menu-btn" onclick="toggleMenu()">☰</button>
-      <div id="dropdown-menu" class="dropdown-menu">
-        <button onclick="switchTab('home'); closeMenu()">📚 Modüller</button>
-        <button onclick="switchTab('leads'); closeMenu()">📞 Leadler</button>
-        <button onclick="switchTab('chat'); closeMenu()">💬 AI Koç</button>
-        <button onclick="switchTab('affiliate'); closeMenu()">🎁 Paylaş & Kazan</button>
-      </div>
-    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
   </header>
 
   <main class="main">
-    <!-- HOME TAB -->
-    <div id="home-content" class="content active">
-      <div id="home-view"></div>
-    </div>
-
-    <!-- LEADS TAB -->
-    <div id="leads-content" class="content">
-      <h2 style="font-size: 1.875rem; font-weight: bold; margin-bottom: 1rem;">Lead Satış Hattı</h2>
-      <button class="btn btn-primary" onclick="showLeadForm()">➕ Lead Ekle</button>
-      <div id="lead-form-container"></div>
-      <div id="leads-list"></div>
-    </div>
-
-    <!-- CHAT TAB -->
-    <div id="chat-content" class="content">
-      <h2 style="font-size: 1.875rem; font-weight: bold; margin-bottom: 1rem;">AI Koç</h2>
-      <div class="chat-container">
-        <div id="chat-messages" class="chat-messages"></div>
-        <div class="chat-input-group">
-          <input type="text" id="chat-input" placeholder="Sorunuzu yazın..." onkeypress="handleChatKeypress(event)">
-          <button onclick="sendChatMessage()">📤</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- AFFILIATE TAB -->
-    <div id="affiliate-content" class="content">
-      <h2 style="font-size: 1.875rem; font-weight: bold; margin-bottom: 1rem;">Paylaş & Kazan</h2>
-      <div class="hero-banner" style="border-color: rgba(34, 197, 94, 0.3); background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%);">
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
-          <span style="font-size: 1.5rem;">⚡</span>
-          <h3 style="font-size: 1.125rem; font-weight: bold;">Turyap Queen by Claude</h3>
-        </div>
-        <p style="color: #cbd5e1; margin-bottom: 1rem;">Referans gönder → Komisyon kazan. Basit sistem, gerçek sonuçlar.</p>
-        
-        <div style="margin-bottom: 1rem;">
-          <p style="color: #94a3b8; font-size: 0.875rem; margin-bottom: 0.5rem;">Senin Referans Linkin:</p>
-          <div style="display: flex; gap: 0.5rem;">
-            <input type="text" value="https://zamby5.github.io/claude-realestate-coach?ref=YOUR_ID" readonly style="flex: 1; background: #1e293b; border: 1px solid #334155; border-radius: 0.375rem; padding: 0.5rem; color: #94a3b8; font-size: 0.875rem;">
-            <button class="btn btn-secondary btn-small" onclick="copyToClipboard('https://zamby5.github.io/claude-realestate-coach?ref=YOUR_ID')" style="width: auto;">Kopyala</button>
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-          <button class="btn btn-secondary" style="width: 100%;">📱 WhatsApp</button>
-          <button class="btn btn-secondary" style="width: 100%;">💬 SMS</button>
-        </div>
-      </div>
-
-      <div style="background: #1e293b; border-radius: 0.5rem; padding: 1.5rem; border: 1px solid #334155; margin-top: 1rem;">
-        <h3 style="font-weight: bold; margin-bottom: 1rem;">APK İndir</h3>
-        <p style="color: #94a3b8; font-size: 0.875rem; margin-bottom: 1rem;">3 adımda Android uygulamasına dönüştür:</p>
-        <ol style="color: #cbd5e1; font-size: 0.875rem; line-height: 1.6; margin-bottom: 1rem;">
-          <li><span style="font-weight: bold; color: var(--gold);">1.</span> pwabuilder.com sayfasına git</li>
-          <li><span style="font-weight: bold; color: var(--gold);">2.</span> Gir: https://zamby5.github.io/claude-realestate-coach</li>
-          <li><span style="font-weight: bold; color: var(--gold);">3.</span> APK indir → Android'e kur</li>
-        </ol>
-        <button class="btn btn-primary" onclick="alert('Ziyaret et: https://www.pwabuilder.com')">📥 APK Builder Rehberi</button>
-      </div>
-    </div>
+    <div id="home" class="content active"></div>
+    <div id="leads" class="content"></div>
+    <div id="chat" class="content"></div>
+    <div id="affiliate" class="content"></div>
   </main>
 
   <nav class="bottom-nav">
@@ -655,81 +235,60 @@
   </nav>
 
   <script>
-    // State
     let currentTab = 'home';
     let currentModule = null;
-    let leads = JSON.parse(localStorage.getItem('realestate_leads') || '[]');
-    let completedLessons = JSON.parse(localStorage.getItem('completed_lessons') || '[]');
-    let chatMessages = [];
+    let leads = JSON.parse(localStorage.getItem('leads') || '[]');
+    let completed = JSON.parse(localStorage.getItem('completed') || '[]');
+    let chat = [];
 
     const curriculum = {
-      1: {
-        title: 'MODÜL 01 — İlanlar',
-        icon: '🏠',
-        lessons: [
-          { day: 1, title: 'Arama Getiren Gayrimenkul İlanları Yazma', duration: '15 dk', type: 'lesson' },
-          { day: 2, title: '3 Dakikalık Mahalle Raporu Formülü', duration: '15 dk', type: 'lesson' },
-          { day: 3, title: 'Sanal Staging: Fotoğrafları Parlat', duration: '15 dk', type: 'lesson' },
-          { day: 4, title: 'Fiyat Konumlandırma Stratejisi (TR Pazarı)', duration: '15 dk', type: 'lesson' },
-          { day: 5, title: 'İlan Optimizasyonu AI Anahtar Kelimelerle', duration: '15 dk', type: 'practice' }
-        ]
-      },
-      2: {
-        title: 'MODÜL 02 — Müşteriler',
-        icon: '👥',
-        lessons: [
-          { day: 6, title: 'DISC Profili: 5 Dakikada Alıcıyı Tanı', duration: '15 dk', type: 'lesson' },
-          { day: 7, title: 'Gösterim Öncesi Araştırma: Riskler & Fırsatlar', duration: '15 dk', type: 'lesson' },
-          { day: 8, title: 'Kapanan Follow-Up Dizisi', duration: '15 dk', type: 'lesson' },
-          { day: 9, title: 'İtiraz Yönetimi (TR Gayrimenkul Bağlamı)', duration: '15 dk', type: 'lesson' },
-          { day: 10, title: 'Müşteri Sadakati Oluşturma (Referral Sistemleri)', duration: '15 dk', type: 'practice' }
-        ]
-      },
-      3: {
-        title: 'MODÜL 03 — Satış Hattı',
-        icon: '🎯',
-        lessons: [
-          { day: 11, title: 'Leadleri Hızlı Aracılara Kaybetme', duration: '15 dk', type: 'lesson' },
-          { day: 12, title: 'Satış Hattı Mimarisi: Lead Aşamaları', duration: '15 dk', type: 'lesson' },
-          { day: 13, title: 'Otomatik Follow-Up (Can Sıkıcı Olmadan)', duration: '15 dk', type: 'lesson' },
-          { day: 14, title: 'Müşterilerin Tavsiye Ettiği Ajan Olma', duration: '15 dk', type: 'lesson' },
-          { day: 15, title: 'Kişisel Marka Oluşturma (Sosyal + Referral)', duration: '15 dk', type: 'practice' }
-        ]
-      }
+      1: { title: 'MODÜL 01 — İlanlar', icon: '🏠', lessons: [
+        { day: 1, title: 'Arama Getiren İlanlar Yazma', duration: '15 dk', type: 'lesson' },
+        { day: 2, title: '3 Dakikalık Mahalle Raporu', duration: '15 dk', type: 'lesson' },
+        { day: 3, title: 'Sanal Staging', duration: '15 dk', type: 'lesson' },
+        { day: 4, title: 'Fiyat Konumlandırma', duration: '15 dk', type: 'lesson' },
+        { day: 5, title: 'AI Anahtar Kelimeler', duration: '15 dk', type: 'practice' }
+      ]},
+      2: { title: 'MODÜL 02 — Müşteriler', icon: '👥', lessons: [
+        { day: 6, title: 'DISC Profili', duration: '15 dk', type: 'lesson' },
+        { day: 7, title: 'Gösterim Araştırması', duration: '15 dk', type: 'lesson' },
+        { day: 8, title: 'Follow-Up Dizisi', duration: '15 dk', type: 'lesson' },
+        { day: 9, title: 'İtiraz Yönetimi', duration: '15 dk', type: 'lesson' },
+        { day: 10, title: 'Müşteri Sadakati', duration: '15 dk', type: 'practice' }
+      ]},
+      3: { title: 'MODÜL 03 — Satış Hattı', icon: '🎯', lessons: [
+        { day: 11, title: 'Leadleri Kaybetme', duration: '15 dk', type: 'lesson' },
+        { day: 12, title: 'Satış Hattı Mimarisi', duration: '15 dk', type: 'lesson' },
+        { day: 13, title: 'Otomatik Follow-Up', duration: '15 dk', type: 'lesson' },
+        { day: 14, title: 'Tavsiye Edilen Ajan', duration: '15 dk', type: 'lesson' },
+        { day: 15, title: 'Kişisel Marka', duration: '15 dk', type: 'practice' }
+      ]}
     };
 
-    // UI Functions
     function toggleMenu() {
-      const menu = document.getElementById('dropdown-menu');
-      menu.classList.toggle('active');
-    }
-
-    function closeMenu() {
-      document.getElementById('dropdown-menu').classList.remove('active');
+      alert('Menü: Modüller, Leadler, AI Koç, Paylaş & Kazan');
     }
 
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
-      document.getElementById(tab + '-content').classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', ['home', 'leads', 'chat', 'affiliate'][idx] === tab);
-      });
+      document.getElementById(tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', ['home','leads','chat','affiliate'][i] === tab));
       
       if (tab === 'home') renderHome();
       if (tab === 'leads') renderLeads();
-      closeMenu();
+      if (tab === 'chat') renderChat();
+      if (tab === 'affiliate') renderAffiliate();
     }
 
     function renderHome() {
-      const progress = Math.round((completedLessons.length / 15) * 100);
+      const progress = Math.round((completed.length / 15) * 100);
       let html = `
-        <div class="hero-banner">
+        <div class="hero">
           <h2>Sorun Senin Çalışman Değildir...</h2>
-          <div class="gold-text">Senin Sistem'in.</div>
-          <div class="progress-label">
-            <span style="display: inline-flex; align-items: center; gap: 0.25rem;"><span style="width: 0.5rem; height: 0.5rem; background: #22c55e; border-radius: 50%;"></span>İlerleme</span>
-            <span>${progress}% Tamamlandı • 28 Gün</span>
+          <div class="gold">Senin Sistem'in.</div>
+          <div style="margin-top: 1rem; font-size: 0.875rem; color: #cbd5e1;">
+            ${progress}% Tamamlandı • 28 Gün
           </div>
           <div class="progress-bar">
             <div class="progress-fill" style="width: ${progress}%"></div>
@@ -738,119 +297,59 @@
       `;
 
       if (!currentModule) {
-        html += '<div class="modules-grid">';
+        html += '<div class="modules">';
         Object.entries(curriculum).forEach(([key, mod]) => {
-          const moduleComplete = mod.lessons.every(l => completedLessons.includes(`module_${key}_day_${l.day}`));
           html += `
-            <div class="module-card" onclick="openModule(${key})">
-              <div class="module-header">
-                <div class="module-icon">${mod.icon}</div>
-                <div class="module-info">
-                  <div class="module-title">${mod.title}</div>
-                  <div class="module-meta">${mod.lessons.length} Ders • ${mod.lessons.length * 15} dk ${moduleComplete ? '✓' : ''}</div>
-                </div>
+            <div class="module-card" onclick="currentModule=${key}; renderHome()">
+              <div class="module-icon">${mod.icon}</div>
+              <div class="module-info">
+                <div class="module-title">${mod.title}</div>
+                <div class="module-meta">${mod.lessons.length} Ders • ${mod.lessons.length * 15} dk</div>
               </div>
             </div>
           `;
         });
         html += '</div>';
-        html += `
-          <div style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-            <button class="btn btn-primary" onclick="switchTab('leads')">📞 Leadler</button>
-            <button class="btn btn-secondary" onclick="switchTab('chat')">💬 Koç</button>
-          </div>
-        `;
+        html += `<button class="btn btn-primary" onclick="switchTab('leads')">📞 Leadler</button>`;
+        html += `<button class="btn btn-secondary" onclick="switchTab('chat')">💬 Koç</button>`;
       } else {
         const mod = curriculum[currentModule];
-        html += `<button class="back-btn" onclick="currentModule = null; renderHome()">← Geri</button>`;
+        html += `<button class="back-btn" onclick="currentModule=null; renderHome()">← Geri</button>`;
         html += `<h2 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">${mod.title}</h2>`;
-        html += '<div class="lessons-list">';
+        html += '<div class="lessons">';
         mod.lessons.forEach(lesson => {
-          const isComplete = completedLessons.includes(`module_${currentModule}_day_${lesson.day}`);
+          const key = `m${currentModule}d${lesson.day}`;
+          const done = completed.includes(key);
           html += `
-            <div class="lesson-card ${isComplete ? 'completed' : ''}">
-              <div class="lesson-header">
-                <div>
-                  <div class="lesson-meta">
-                    <span>Gün ${lesson.day}</span>
-                    <span class="badge ${lesson.type === 'practice' ? 'badge-practice' : 'badge-lesson'}">${lesson.type === 'practice' ? 'Pratik' : 'Ders'}</span>
-                  </div>
-                  <div class="lesson-title">${lesson.title}</div>
-                  <div class="lesson-duration">${lesson.duration}</div>
-                </div>
-                <button class="btn btn-small ${isComplete ? 'btn-secondary' : 'btn-primary'}" onclick="completeLesson(${currentModule}, ${lesson.day})" style="width: auto;">
-                  ${isComplete ? '✓' : 'Tamamla'}
-                </button>
+            <div class="lesson ${done ? 'done' : ''}">
+              <div class="lesson-info">
+                <div class="lesson-day">Gün ${lesson.day}</div>
+                <div class="lesson-title">${lesson.title}</div>
+                <div class="lesson-duration">${lesson.duration}</div>
               </div>
+              <button class="btn ${done ? 'btn-secondary' : 'btn-primary'} btn-small" onclick="completeLesson('${key}')">
+                ${done ? '✓' : 'Tamamla'}
+              </button>
             </div>
           `;
         });
         html += '</div>';
       }
-
-      document.getElementById('home-view').innerHTML = html;
-    }
-                </div>
-              </div>
-            </div>
-          `;
-        });
-        html += '</div>';
-        html += `
-          <div style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-            <button class="btn btn-primary" onclick="switchTab('leads')">📞 Leads</button>
-            <button class="btn btn-secondary" onclick="switchTab('chat')">💬 Coach</button>
-          </div>
-        `;
-      } else {
-        const mod = curriculum[currentModule];
-        html += `<button class="back-btn" onclick="currentModule = null; renderHome()">← Back</button>`;
-        html += `<h2 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">${mod.title}</h2>`;
-        html += '<div class="lessons-list">';
-        mod.lessons.forEach(lesson => {
-          const isComplete = completedLessons.includes(`module_${currentModule}_day_${lesson.day}`);
-          html += `
-            <div class="lesson-card ${isComplete ? 'completed' : ''}">
-              <div class="lesson-header">
-                <div>
-                  <div class="lesson-meta">
-                    <span>Day ${lesson.day}</span>
-                    <span class="badge ${lesson.type === 'practice' ? 'badge-practice' : 'badge-lesson'}">${lesson.type === 'practice' ? 'Practice' : 'Lesson'}</span>
-                  </div>
-                  <div class="lesson-title">${lesson.title}</div>
-                  <div class="lesson-duration">${lesson.duration}</div>
-                </div>
-                <button class="btn btn-small ${isComplete ? 'btn-secondary' : 'btn-primary'}" onclick="completeLesson(${currentModule}, ${lesson.day})" style="width: auto;">
-                  ${isComplete ? '✓' : 'Done'}
-                </button>
-              </div>
-            </div>
-          `;
-        });
-        html += '</div>';
-      }
-
-      document.getElementById('home-view').innerHTML = html;
+      document.getElementById('home').innerHTML = html;
     }
 
-    function openModule(moduleId) {
-      currentModule = moduleId;
-      renderHome();
-    }
-
-    function completeLesson(moduleId, day) {
-      const key = `module_${moduleId}_day_${day}`;
-      if (!completedLessons.includes(key)) {
-        completedLessons.push(key);
-        localStorage.setItem('completed_lessons', JSON.stringify(completedLessons));
+    function completeLesson(key) {
+      if (!completed.includes(key)) {
+        completed.push(key);
+        localStorage.setItem('completed', JSON.stringify(completed));
       }
       renderHome();
     }
 
     function renderLeads() {
-      let html = '';
+      let html = `<button class="btn btn-primary" onclick="showLeadForm()">➕ Lead Ekle</button>`;
       if (leads.length === 0) {
-        html = '<div class="empty-state">Henüz lead yok. Lead yakalamaya başla!</div>';
+        html += '<div class="empty">Henüz lead yok</div>';
       } else {
         leads.forEach(lead => {
           html += `
@@ -860,181 +359,94 @@
                   <div class="lead-name">${lead.name}</div>
                   <div class="lead-phone">${lead.phone}</div>
                 </div>
-                <span class="status-badge status-${lead.status}">${lead.status.toUpperCase()}</span>
               </div>
-              ${lead.propertyInterest ? `<div style="color: #94a3b8; font-size: 0.875rem;">🏠 ${lead.propertyInterest}</div>` : ''}
+              ${lead.type ? `<div style="color: #94a3b8; font-size: 0.875rem;">🏠 ${lead.type}</div>` : ''}
             </div>
           `;
         });
       }
-      document.getElementById('leads-list').innerHTML = html;
+      document.getElementById('leads').innerHTML = html;
     }
 
     function showLeadForm() {
-      const html = `
-        <div style="background: #1e293b; padding: 1rem; border-radius: 0.5rem; border: 1px solid #334155; margin-top: 1rem; margin-bottom: 1rem;">
-          <h3 style="font-weight: bold; margin-bottom: 0.75rem;">Hızlı Lead Yakalama</h3>
-          <div class="form-group">
-            <input type="text" id="lead-name" placeholder="Müşteri Adı">
-            <input type="tel" id="lead-phone" placeholder="Telefon">
-            <select id="lead-interest">
-              <option value="">Mülk Tipi Seçin</option>
-              <option value="apartment">Daire</option>
-              <option value="house">Villa</option>
-              <option value="land">Arsa</option>
-              <option value="commercial">Ticari</option>
-            </select>
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-            <button class="btn btn-primary" style="width: 100%;" onclick="saveLead()">Kaydet</button>
-            <button class="btn btn-secondary" style="width: 100%;" onclick="document.querySelector('#lead-form-container').innerHTML = ''">İptal</button>
-          </div>
-        </div>
-      `;
-      document.getElementById('lead-form-container').innerHTML = html;
-    }
-
-    function saveLead() {
-      const name = document.getElementById('lead-name').value;
-      const phone = document.getElementById('lead-phone').value;
-      const interest = document.getElementById('lead-interest').value;
-      if (!name || !phone) return;
-      
-      leads.push({
-        id: Date.now(),
-        name,
-        phone,
-        propertyInterest: interest,
-        status: 'new',
-        createdAt: new Date().toISOString()
-      });
-      localStorage.setItem('realestate_leads', JSON.stringify(leads));
-      document.getElementById('lead-form-container').innerHTML = '';
+      const name = prompt('Müşteri Adı:');
+      if (!name) return;
+      const phone = prompt('Telefon:');
+      if (!phone) return;
+      leads.push({ name, phone, type: 'Daire', created: new Date().toISOString() });
+      localStorage.setItem('leads', JSON.stringify(leads));
       renderLeads();
     }
 
-    function sendChatMessage() {
+    function renderChat() {
+      let html = `
+        <div class="chat-box">
+          <div class="messages" id="messages"></div>
+          <div class="input-group">
+            <input type="text" id="chat-input" placeholder="Sorunuzu yazın..." onkeypress="if(event.key==='Enter')sendMsg()">
+            <button onclick="sendMsg()">📤</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('chat').innerHTML = html;
+      renderMessages();
+    }
+
+    function sendMsg() {
       const input = document.getElementById('chat-input');
       const msg = input.value.trim();
       if (!msg) return;
-
-      chatMessages.push({ role: 'user', content: msg });
+      chat.push({ role: 'user', text: msg });
       input.value = '';
-      renderChat();
-
-      // Simüle edilmiş API cevabı
+      
       setTimeout(() => {
         const responses = [
           'Müşteri profilini oluşturduktan sonra Lead Hunter ile takip et.',
-          'İlan yazarken 3 dakika kuralını uygula: Başlık, Özellikler, Fiyat.',
-          'DISC profili ile müşteri psikolojisini anla, satış döngüsünü kısalt.',
-          'Leadleri kaybetmemek için otomasyon ama can sıkıcı olmamak önemli.',
-          'Turyap Queen sisteminde Ask·Q ile gerçek zamanında cevaplar al.'
+          'İlan yazarken 3 dakika kuralını uygula.',
+          'DISC profili ile müşteri psikolojisini anla.',
+          'Leadleri kaybetmemek için otomasyon kullan.',
+          'Turyap Queen sisteminde başarı yakındır!'
         ];
-        const response = responses[Math.floor(Math.random() * responses.length)];
-        chatMessages.push({ role: 'assistant', content: response });
-        renderChat();
+        chat.push({ role: 'assistant', text: responses[Math.floor(Math.random() * responses.length)] });
+        renderMessages();
       }, 500);
     }
 
-    function handleChatKeypress(e) {
-      if (e.key === 'Enter') sendChatMessage();
-    }
-
-    function renderChat() {
+    function renderMessages() {
       let html = '';
-      chatMessages.forEach(msg => {
-        html += `
-          <div class="message ${msg.role}">
-            <div class="message-bubble">${msg.content}</div>
+      chat.forEach(m => {
+        html += `<div class="msg ${m.role}"><div class="bubble">${m.text}</div></div>`;
+      });
+      const msgs = document.getElementById('messages');
+      if (msgs) msgs.innerHTML = html;
+    }
+
+    function renderAffiliate() {
+      const html = `
+        <div class="hero" style="border-color: rgba(34, 197, 94, 0.3); background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%);">
+          <h2 style="font-size: 1.125rem;">⚡ Turyap Queen by Claude</h2>
+          <p style="color: #cbd5e1; margin-top: 0.75rem;">Referans gönder → Komisyon kazan</p>
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(184, 147, 42, 0.3);">
+            <p style="color: #94a3b8; font-size: 0.875rem; margin-bottom: 0.5rem;">Referans Linkin:</p>
+            <input type="text" value="https://zamby5.github.io/ask-q?ref=YOUR_ID" readonly class="form-input" style="margin-bottom: 0;">
+            <button class="btn btn-secondary" onclick="navigator.clipboard.writeText('https://zamby5.github.io/ask-q?ref=YOUR_ID')">Kopyala</button>
           </div>
-        `;
-      });
-      document.getElementById('chat-messages').innerHTML = html;
-      document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+        </div>
+        <div style="background: #1e293b; border-radius: 0.5rem; padding: 1.5rem; border: 1px solid #334155;">
+          <h3 style="font-weight: bold; margin-bottom: 1rem;">APK İndir</h3>
+          <p style="color: #94a3b8; font-size: 0.875rem; margin-bottom: 1rem;">3 adımda Android uygulaması:</p>
+          <ol style="color: #cbd5e1; font-size: 0.875rem; line-height: 1.6; margin-left: 1rem;">
+            <li>pwabuilder.com sayfasına git</li>
+            <li>URL gir ve build et</li>
+            <li>APK indir ve android'e kur</li>
+          </ol>
+          <button class="btn btn-primary" onclick="alert('Visit pwabuilder.com')">📥 APK Builder</button>
+        </div>
+      `;
+      document.getElementById('affiliate').innerHTML = html;
     }
 
-    function copyToClipboard(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        alert('Link copied!');
-      });
-    }
-
-    // PWA Install
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(e => console.log('SW registration failed'));
-    }
-
-    // Initial render
     renderHome();
   </script>
 </body>
 </html>
-
-<!-- MANIFEST.JSON (place in same directory) -->
-<!-- 
-{
-  "name": "Claude Coach - Real Estate AI System",
-  "short_name": "Claude Coach",
-  "description": "28-day AI-powered real estate coaching system by Claude",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait-primary",
-  "theme_color": "#0d2247",
-  "background_color": "#0f172a",
-  "icons": [
-    {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23b8932a' width='192' height='192'/><text x='50%' y='50%' font-size='100' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>CL</text></svg>",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%23b8932a' width='512' height='512'/><text x='50%' y='50%' font-size='250' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>CL</text></svg>",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%230f172a' width='540' height='720'/><text x='50%' y='50%' font-size='100' font-weight='bold' fill='%23b8932a' text-anchor='middle' dominant-baseline='central'>CLAUDE COACH</text></svg>",
-      "sizes": "540x720",
-      "type": "image/svg+xml",
-      "form_factor": "narrow"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Add Lead",
-      "short_name": "Lead",
-      "description": "Capture a new lead",
-      "url": "/?tab=leads",
-      "icons": [{ "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='central'>📞</text></svg>", "sizes": "96x96" }]
-    }
-  ]
-}
--->
-
-<!-- SERVICE WORKER (save as sw.js) -->
-<!--
-const CACHE_NAME = 'claude-coach-v1';
-const urlsToCache = ['./', './index.html'];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((names) => Promise.all(names.map(name => caches.delete(name)))));
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    caches.match(event.request).then((response) => response || fetch(event.request))
-  );
-});
--->
